@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table for Two</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #F5F1E9;
+    color: #1F3D2B;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 350px;
+    padding: 20px;
+    animation: fade 0.6s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+img {
+    width: 220px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 22px;
+    margin: 6px;
+    border-radius: 30px;
+    border: 1px solid #1F3D2B;
+    background: transparent;
+    color: #1F3D2B;
+    cursor: pointer;
+}
+
+.primary {
+    background: #6E1F1F;
+    color: white;
+    border: none;
+}
+
+.hidden { display: none; }
+
+input {
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+@keyframes fade {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<div class="container" id="screen1">
+<h1>Benimle akşam yemeğine çıkar mısın?</h1>
+<div class="subtitle">I know a place…</div>
+
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1">
+
+<br>
+
+<button class="primary" id="yes">Evet</button>
+<button id="no">Hayır</button>
+</div>
+
+<!-- 2 -->
+<div class="container hidden" id="screen2">
+<h1>Seçim senin</h1>
+<div class="subtitle">What are we in the mood for?</div>
+
+<button onclick="choose('🍝 Italian Dinner')">🍝 Italian</button>
+<button onclick="choose('🍕 Pizza')">🍕 Pizza</button>
+<button onclick="choose('🍸 Kokteyl')">🍸 Kokteyl</button>
+<button onclick="choose('☕ Kahve')">☕ Kahve</button>
+<button onclick="choose('🍦 Dondurma')">🍦 Dondurma</button>
+
+</div>
+
+<!-- 3 -->
+<div class="container hidden" id="screen3">
+<h1>Tarih & Saat</h1>
+<div class="subtitle">Pick our moment</div>
+
+<input type="date" id="date">
+<input type="time" id="time">
+
+<br>
+<button class="primary" onclick="finish()">Devam</button>
+</div>
+
+<!-- 4 -->
+<div class="container hidden" id="screen4">
+<h1 id="finalText"></h1>
+<div class="subtitle" id="reservedText"></div>
+
+<button onclick="openMap()">📍 Konum</button>
+<button class="primary" onclick="sendWhats()">Onayla</button>
+</div>
+
+<script>
+
+// 👉 İSİM
+let name = "Eda";
+
+// 👉 SEÇİMLER
+let selected="", date="", time="";
+
+// hayır kaçsın 😈
+no.onmouseover = () => {
+    no.style.position = "absolute";
+    no.style.left = Math.random()*300 + "px";
+    no.style.top = Math.random()*300 + "px";
+};
+
+// evet
+yes.onclick = () => {
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+};
+
+// seçim
+function choose(opt){
+    selected = opt;
+    screen2.classList.add("hidden");
+    screen3.classList.remove("hidden");
+}
+
+// bitir
+function finish(){
+    date = document.getElementById("date").value;
+    time = document.getElementById("time").value;
+
+    screen3.classList.add("hidden");
+    screen4.classList.remove("hidden");
+
+    finalText.innerText = `${selected}\n${date} • ${time}`;
+    reservedText.innerText = `Reserved for ${name} 🍷`;
+}
+
+// harita
+function openMap(){
+    window.open("https://maps.google.com/?q=Bursa", "_blank");
+}
+
+// WHATSAPP (🔥 EN ÖNEMLİ KISIM)
+function sendWhats(){
+    let phone = "905350873219";
+
+    let msg = `Table for two 🍷
+Seçim: ${selected}
+Tarih: ${date}
+Saat: ${time}
+
+I'm saying YES 😏`;
+
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+}
+
+</script>
+
+</body>
+</html>
